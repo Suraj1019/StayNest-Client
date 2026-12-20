@@ -64,13 +64,8 @@ const PlacesList = ({ q }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /*
-    Type scale used below (mobile → sm → lg):
-      place title   text-sm → text-base → text-lg
-      address       text-xs → text-sm
-      price         text-xs → text-sm   → text-base
-      messages      text-sm → text-base
-  */
+  if (showLoader) return <Loader />;
+
   return (
     <>
       {places.length > 0 && (
@@ -124,8 +119,6 @@ const PlacesList = ({ q }) => {
           <p className="text-base sm:text-lg font-semibold">No places found.</p>
         </div>
       )}
-
-      {showLoader && <Loader />}
     </>
   );
 };

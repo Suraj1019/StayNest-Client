@@ -57,12 +57,8 @@ const RegisterPage = () => {
 
   const errorClass = "text-red-500 text-xs sm:text-sm ml-1 mb-2";
 
-  /*
-    Type scale used below (mobile → sm → lg):
-      page title      text-2xl → text-3xl → text-4xl
-      error messages  text-xs  → text-sm
-      button / link   text-sm  → text-base
-  */
+  if (showLoader) return <Loader />;
+
   return (
     <>
       <div className="mt-2 sm:mt-4 grow flex items-center justify-around">
@@ -116,7 +112,6 @@ const RegisterPage = () => {
             </div>
           </form>
         </div>
-        {showLoader && <Loader />}
       </div>
     </>
   );

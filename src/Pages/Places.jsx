@@ -33,13 +33,8 @@ const PlacesPage = () => {
     user?.userId && GetPlaces();
   }, [user?.userId]);
 
-  /*
-    Type scale used below (mobile → sm → lg):
-      place title      text-lg → text-xl   → text-2xl
-      description      text-xs → text-sm   → text-base
-      add-place button text-sm → text-base
-      empty message    text-base → text-lg
-  */
+  if (showLoader) return <Loader />;
+
   return (
     <div>
       <AccountNav />
@@ -61,7 +56,6 @@ const PlacesPage = () => {
                 key={place._id}
                 className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 lg:gap-6 bg-gray-300 p-3 sm:p-4 rounded-2xl cursor-pointer"
               >
-                {/* Photo: full-width banner on mobile, fixed square from sm up */}
                 <div className="flex w-full h-44 sm:w-32 sm:h-32 md:w-40 md:h-40 shrink-0 bg-gray-300 rounded-md overflow-hidden">
                   {place.photos.length > 0 && (
                     <img
@@ -117,7 +111,6 @@ const PlacesPage = () => {
           </p>
         </div>
       )}
-      {showLoader && <Loader />}
     </div>
   );
 };

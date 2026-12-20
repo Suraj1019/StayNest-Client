@@ -43,13 +43,8 @@ const Bookings = () => {
     user?.userId && GetPlaces();
   }, [user?.userId]);
 
-  /*
-    Type scale used below (mobile → sm → lg):
-      booking title  text-lg → text-xl   → text-2xl
-      dates / nights text-xs → text-sm   → text-base
-      total price    text-base → text-lg → text-xl
-      empty message  text-base → text-lg
-  */
+  if (showLoader) return <Loader />;
+
   return (
     <div>
       <AccountNav />
@@ -80,19 +75,19 @@ const Bookings = () => {
 
                   <div className="text-gray-500 flex flex-wrap items-center text-xs sm:text-sm lg:text-base font-semibold gap-x-2 gap-y-1 sm:gap-x-1 sm:gap-y-2">
                     {/* Nights get their own line on mobile, dates sit together below */}
-                    <div className="flex gap-1 w-full sm:w-auto">
+                    <div className="flex items-center gap-1 w-full sm:w-auto">
                       <MoonIcon />
                       <span>
                         {getNights(booking.checkIn, booking.checkOut)} nights
                         <span className="hidden sm:inline"> |</span>
                       </span>
                     </div>
-                    <div className="flex gap-1 whitespace-nowrap">
+                    <div className="flex items-center gap-1 whitespace-nowrap">
                       <CalenderIcon />
                       <p>{formatDate(booking.checkIn)}</p>
                     </div>
                     &rarr;
-                    <div className="flex gap-1 whitespace-nowrap">
+                    <div className="flex items-center gap-1 whitespace-nowrap">
                       <CalenderIcon />
                       <p>{formatDate(booking.checkOut)}</p>
                     </div>
@@ -116,7 +111,6 @@ const Bookings = () => {
           </p>
         </div>
       )}
-      {showLoader && <Loader />}
     </div>
   );
 };

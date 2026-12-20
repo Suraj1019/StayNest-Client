@@ -93,13 +93,8 @@ const Place = () => {
     );
   }
 
-  /*
-    Type scale used below (mobile → sm → lg):
-      page title      text-xl  → text-2xl → text-3xl
-      section headings text-lg → text-xl  → text-2xl
-      body text       text-sm  → text-base
-      small / meta    text-xs  → text-sm  → text-base
-  */
+  if (showLoader) return <Loader />;
+
   return (
     <div className="flex flex-col items-center w-full px-0 pt-6 pb-8 sm:px-8 md:pt-10 lg:px-16 xl:px-32 xl:pt-12 ">
       {/* Main card */}
@@ -116,7 +111,7 @@ const Place = () => {
                   Your Booking info
                 </h2>
                 <div className="text-gray-500 flex flex-wrap items-center text-xs sm:text-sm lg:text-base font-semibold gap-x-1 gap-y-2">
-                  <div className="flex gap-1">
+                  <div className="flex items-center gap-1">
                     <MoonIcon />
                     <span>
                       {getNights(
@@ -126,13 +121,13 @@ const Place = () => {
                       nights |
                     </span>
                   </div>
-                  <div className="flex gap-1">
-                    <div className="flex gap-1">
+                  <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1">
                       <CalenderIcon />
                       <p>{formatDate(bookingDetails.checkIn)}</p>
                     </div>
                     &rarr;
-                    <div className="flex gap-1">
+                    <div className="flex items-center gap-1">
                       <CalenderIcon />
                       <p>{formatDate(bookingDetails.checkOut)}</p>
                     </div>
@@ -271,7 +266,6 @@ const Place = () => {
         </p>
       </div>
 
-      {showLoader && <Loader />}
       {showPopUp && place?.description && (
         <DescriptionPopup
           text={place?.description}

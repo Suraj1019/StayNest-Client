@@ -254,6 +254,8 @@ const PlacesFormPage = () => {
     GetPlace();
   }, [id]);
 
+  if (showLoader) return <Loader />;
+
   return (
     <div>
       <AccountNav />
@@ -290,7 +292,6 @@ const PlacesFormPage = () => {
           <div>
             <h2 className={headingClass}>Photos</h2>
             <p className={helperClass}>more=better</p>
-            {/* Link input takes the free space; the button keeps its natural size on mobile */}
             <div className="flex gap-2 sm:gap-4">
               <input
                 type="text"
@@ -443,7 +444,6 @@ const PlacesFormPage = () => {
           Save
         </button>
       </form>
-      {showLoader && <Loader />}
     </div>
   );
 };
