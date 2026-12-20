@@ -49,11 +49,21 @@ const LoginPage = () => {
     },
   });
 
+  const errorClass = "text-red-500 text-xs sm:text-sm ml-1 mb-2";
+
+  /*
+    Type scale used below (mobile → sm → lg):
+      page title      text-2xl → text-3xl → text-4xl
+      error messages  text-xs  → text-sm
+      button / link   text-sm  → text-base
+  */
   return (
     <>
-      <div className="mt-4 grow flex items-center justify-around">
-        <div className="mb-12 w-full max-w-lg px-4">
-          <h1 className="text-4xl text-center mb-4 font-semibold">Login</h1>
+      <div className="mt-2 sm:mt-4 grow flex items-center justify-around">
+        <div className="mb-6 sm:mb-12 w-full max-w-sm sm:max-w-lg px-4">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl text-center mb-3 sm:mb-4 font-semibold">
+            Login
+          </h1>
           <form className="w-full" onSubmit={formik.handleSubmit} noValidate>
             <input
               type="email"
@@ -62,9 +72,7 @@ const LoginPage = () => {
               {...formik.getFieldProps("email")}
             />
             {formik.touched.email && formik.errors.email && (
-              <p className="text-red-500 text-sm ml-1 mb-2">
-                {formik.errors.email}
-              </p>
+              <p className={errorClass}>{formik.errors.email}</p>
             )}
 
             <input
@@ -74,19 +82,17 @@ const LoginPage = () => {
               {...formik.getFieldProps("password")}
             />
             {formik.touched.password && formik.errors.password && (
-              <p className="text-red-500 text-sm ml-1 mb-2">
-                {formik.errors.password}
-              </p>
+              <p className={errorClass}>{formik.errors.password}</p>
             )}
 
             <button
               type="submit"
-              className="primary mt-1"
+              className="primary mt-1 text-sm sm:text-base"
               disabled={showLoader}
             >
               Login
             </button>
-            <div className="text-center text-gray-500 py-2">
+            <div className="text-center text-gray-500 py-2 text-sm sm:text-base">
               Don't have an account yet?{" "}
               <Link to={"/register"} className="underline text-black">
                 Register now

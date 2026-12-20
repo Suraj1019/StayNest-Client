@@ -17,11 +17,15 @@ const ProfilePage = () => {
   return (
     <div>
       <AccountNav />
-      <div className="flex items-center flex-col mt-16">
-        <p className="font-semibold">
-          Logged in as {user.name} ({user.email})
+      <div className="flex items-center flex-col mt-10 sm:mt-16 ">
+        <p className="font-semibold text-sm sm:text-base lg:text-lg text-center break-words max-w-full">
+          Logged in as {user?.name}{" "}
+          <span className="break-all">({user?.email})</span>
         </p>
-        <button className="mt-2 primary max-w-sm" onClick={logout}>
+        <button
+          className="mt-3 sm:mt-4 primary w-full max-w-xs sm:max-w-sm text-sm sm:text-base"
+          onClick={logout}
+        >
           Logout
         </button>
       </div>

@@ -19,7 +19,7 @@ const PlacesList = ({ q }) => {
   const [places, setPlaces] = useState([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
-  const [showLoader, setShowLoader] = useState(false); // first load only
+  const [showLoader, setShowLoader] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
   const fetchPage = async (pageNum, isCancelled = () => false) => {
@@ -64,6 +64,13 @@ const PlacesList = ({ q }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /*
+    Type scale used below (mobile → sm → lg):
+      place title   text-sm → text-base → text-lg
+      address       text-xs → text-sm
+      price         text-xs → text-sm   → text-base
+      messages      text-sm → text-base
+  */
   return (
     <>
       {places.length > 0 && (
@@ -81,13 +88,13 @@ const PlacesList = ({ q }) => {
             </div>
           }
           endMessage={
-            <p className="text-center text-gray-500 my-10">
+            <p className="text-center text-sm sm:text-base text-gray-500 my-10">
               You've seen it all.
             </p>
           }
           style={{ overflow: "visible" }}
         >
-          <div className="mt-10 grid gap-x-6 gap-y-10 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-10 grid gap-x-6 gap-y-10 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 ">
             {places.map((place) => (
               <Link key={place._id} to={`/place/${place._id}`}>
                 <div className="bg-gray-500 rounded-2xl flex mb-3">
@@ -97,11 +104,13 @@ const PlacesList = ({ q }) => {
                     className="rounded-2xl aspect-square object-cover w-full"
                   />
                 </div>
-                <h2 className="text-md font-bold truncate">{place.title}</h2>
-                <h3 className="text-sm font-semibold truncate">
+                <h2 className="text-sm sm:text-base lg:text-lg font-bold truncate">
+                  {place.title}
+                </h2>
+                <h3 className="text-xs sm:text-sm font-semibold truncate">
                   {place.address}
                 </h3>
-                <div className="mt-2 font-semibold">
+                <div className="mt-1 sm:mt-2 text-xs sm:text-sm lg:text-base font-semibold">
                   <span className="font-bold">₹{place.price}</span> per night
                 </div>
               </Link>
@@ -112,7 +121,7 @@ const PlacesList = ({ q }) => {
 
       {loaded && places.length === 0 && (
         <div className="flex items-center flex-col mt-16">
-          <p className="font-semibold">No places found.</p>
+          <p className="text-base sm:text-lg font-semibold">No places found.</p>
         </div>
       )}
 

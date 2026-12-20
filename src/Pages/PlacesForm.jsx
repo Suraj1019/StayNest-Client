@@ -84,6 +84,19 @@ const PERKS = [
   { name: "Private Entrance", label: "Private Entrance", Icon: EntranceIcon },
 ];
 
+/*
+  Type scale used below (mobile → sm → lg):
+    section headings  text-lg  → text-xl  → text-2xl
+    helper text       text-xs  → text-sm
+    sub-labels        text-sm  → text-base
+    error messages    text-xs  → text-sm
+    perk labels       text-sm  → text-base
+    upload tile       text-base → text-xl → text-2xl
+*/
+const headingClass = "text-lg sm:text-xl lg:text-2xl mt-4 font-semibold";
+const helperClass = "text-gray-500 text-xs sm:text-sm";
+const subLabelClass = "mt-2 -mb-1 text-sm sm:text-base font-semibold";
+
 const PlacesFormPage = () => {
   const [initialValues, setInitialValues] = useState(defaultValues);
   const [photoLink, setPhotoLink] = useState("");
@@ -130,7 +143,7 @@ const PlacesFormPage = () => {
   });
 
   const showError = (name) => formik.touched[name] && formik.errors[name];
-  const errorClass = "text-red-500 text-sm ml-1 mb-2";
+  const errorClass = "text-red-500 text-xs sm:text-sm ml-1 mb-2";
 
   const addImageByLink = async (e) => {
     e.preventDefault();
@@ -246,8 +259,8 @@ const PlacesFormPage = () => {
       <AccountNav />
       <form onSubmit={formik.handleSubmit} noValidate>
         <div>
-          <h2 className="text-2xl mt-4 font-semibold">Title</h2>
-          <p className="text-gray-500 text-sm">
+          <h2 className={headingClass}>Title</h2>
+          <p className={helperClass}>
             Title for your place, should be short and catchy as in advertisement
           </p>
           <input
@@ -261,8 +274,8 @@ const PlacesFormPage = () => {
         </div>
 
         <div>
-          <h2 className="text-2xl mt-4 font-semibold">Address</h2>
-          <p className="text-gray-500 text-sm">Address to this place</p>
+          <h2 className={headingClass}>Address</h2>
+          <p className={helperClass}>Address to this place</p>
           <input
             type="text"
             placeholder="address"
@@ -275,28 +288,30 @@ const PlacesFormPage = () => {
 
         <div>
           <div>
-            <h2 className="text-2xl mt-4 font-semibold">Photos</h2>
-            <p className="text-gray-500 text-sm">more=better</p>
-            <div className="flex gap-4">
+            <h2 className={headingClass}>Photos</h2>
+            <p className={helperClass}>more=better</p>
+            {/* Link input takes the free space; the button keeps its natural size on mobile */}
+            <div className="flex gap-2 sm:gap-4">
               <input
                 type="text"
                 value={photoLink}
                 onChange={(ev) => setPhotoLink(ev.target.value)}
                 placeholder="add using a link....jpg"
+                className="flex-1 min-w-0"
               />
               <button
                 type="button"
-                className="rounded-2xl font-semibold  w-[20%]"
+                className="rounded-2xl font-semibold shrink-0 whitespace-nowrap w-auto px-3 text-sm sm:text-base sm:w-[20%]"
                 onClick={addImageByLink}
               >
                 Add photo
               </button>
             </div>
           </div>
-          <div className="mt-2 grid gap-2 grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          <div className="mt-2 grid gap-2 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {formik.values.photos.map((image, index) => {
               return (
-                <div className="h-32 flex relative" key={image + index}>
+                <div className="h-28 sm:h-32 flex relative" key={image + index}>
                   <img
                     src={image}
                     alt="place"
@@ -319,7 +334,7 @@ const PlacesFormPage = () => {
                 </div>
               );
             })}
-            <label className="h-32 flex gap-1 bg-transparent border justify-center items-center rounded-2xl text-2xl text-gray-500 cursor-pointer">
+            <label className="h-28 sm:h-32 flex gap-1 bg-transparent border justify-center items-center rounded-2xl text-base sm:text-xl lg:text-2xl text-gray-500 cursor-pointer">
               <input
                 type="file"
                 multiple
@@ -337,8 +352,8 @@ const PlacesFormPage = () => {
         </div>
 
         <div>
-          <h2 className="text-2xl mt-4 font-semibold">Description</h2>
-          <p className="text-gray-500 text-sm">Description of this place</p>
+          <h2 className={headingClass}>Description</h2>
+          <p className={helperClass}>Description of this place</p>
           <textarea {...formik.getFieldProps("description")} />
           {showError("description") && (
             <p className={errorClass}>{formik.errors.description}</p>
@@ -346,13 +361,13 @@ const PlacesFormPage = () => {
         </div>
 
         <div>
-          <h2 className="text-2xl mt-4 font-semibold">Perks</h2>
-          <p className="text-gray-500 text-sm">Select all the perks</p>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 mt-2">
+          <h2 className={headingClass}>Perks</h2>
+          <p className={helperClass}>Select all the perks</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2 mt-2">
             {PERKS.map(({ name, label, Icon }) => (
               <label
                 key={name}
-                className="border p-4 flex gap-2 rounded-2xl items-center cursor-pointer"
+                className="border p-3 sm:p-4 flex gap-2 rounded-2xl items-center cursor-pointer text-sm sm:text-base"
               >
                 <input
                   type="checkbox"
@@ -360,16 +375,18 @@ const PlacesFormPage = () => {
                   checked={formik.values.perks.includes(name)}
                   onChange={handlePerksChange}
                 />
-                <Icon />
-                <span>{label}</span>
+                <span className="shrink-0">
+                  <Icon />
+                </span>
+                <span className="min-w-0 break-words">{label}</span>
               </label>
             ))}
           </div>
         </div>
 
         <div>
-          <h2 className="text-2xl mt-4 font-semibold">Extra Info</h2>
-          <p className="text-gray-500 text-sm">House rules, etc</p>
+          <h2 className={headingClass}>Extra Info</h2>
+          <p className={helperClass}>House rules, etc</p>
           <textarea {...formik.getFieldProps("extraInfo")} />
           {showError("extraInfo") && (
             <p className={errorClass}>{formik.errors.extraInfo}</p>
@@ -377,30 +394,28 @@ const PlacesFormPage = () => {
         </div>
 
         <div>
-          <h2 className="text-2xl mt-4 font-semibold">
-            Check in&out times, max guest
-          </h2>
-          <p className="text-gray-500 text-sm">
+          <h2 className={headingClass}>Check in&out times, max guest</h2>
+          <p className={helperClass}>
             Add check in out times, remember to have some time window for
             cleaning the room between guests
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-            <div>
-              <h3 className="mt-2 -mb-1 font-semibold">Check in time</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
+            <div className="min-w-0">
+              <h3 className={subLabelClass}>Check in time</h3>
               <input type="time" {...formik.getFieldProps("checkIn")} />
               {showError("checkIn") && (
                 <p className={errorClass}>{formik.errors.checkIn}</p>
               )}
             </div>
-            <div>
-              <h3 className="mt-2 -mb-1 font-semibold">Check out time</h3>
+            <div className="min-w-0">
+              <h3 className={subLabelClass}>Check out time</h3>
               <input type="time" {...formik.getFieldProps("checkOut")} />
               {showError("checkOut") && (
                 <p className={errorClass}>{formik.errors.checkOut}</p>
               )}
             </div>
-            <div>
-              <h3 className="mt-2 -mb-1 font-semibold">Max number of guest</h3>
+            <div className="min-w-0">
+              <h3 className={subLabelClass}>Max number of guest</h3>
               <input
                 type="number"
                 min={1}
@@ -410,8 +425,8 @@ const PlacesFormPage = () => {
                 <p className={errorClass}>{formik.errors.maxGuests}</p>
               )}
             </div>
-            <div>
-              <h3 className="mt-2 -mb-1 font-semibold">Price</h3>
+            <div className="min-w-0">
+              <h3 className={subLabelClass}>Price</h3>
               <input type="number" min={1} {...formik.getFieldProps("price")} />
               {showError("price") && (
                 <p className={errorClass}>{formik.errors.price}</p>
@@ -422,7 +437,7 @@ const PlacesFormPage = () => {
 
         <button
           type="submit"
-          className="primary font-semibold my-4"
+          className="primary font-semibold my-4 text-sm sm:text-base"
           disabled={showLoader}
         >
           Save

@@ -49,7 +49,7 @@ const Header = () => {
   }, [searchText, q, isHome]);
 
   return (
-    <header className="flex justify-between items-center w-full">
+    <header className="flex flex-wrap items-center justify-between w-full ">
       <Link
         to="/"
         className="flex items-center gap-1 text-primary cursor-pointer"
@@ -58,14 +58,14 @@ const Header = () => {
       </Link>
 
       {isHome && (
-        <div className="relative flex-1 max-w-md mx-4">
+        <div className="relative order-last w-full mt-3 md:order-none md:mt-0 md:w-auto md:flex-1 md:max-w-md md:mx-4">
           <input
             type="text"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
             placeholder="Search Location/Name"
-            className="w-full rounded-full border border-gray-300 py-2 pl-4 pr-10 outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
+            className="w-full rounded-full border border-gray-300 py-2 pl-4 pr-10 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
           />
           <button
             type="button"

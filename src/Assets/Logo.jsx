@@ -2,9 +2,9 @@ const StayNestLogo = () => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 320 230"
+      viewBox="48 14 224 204"
       fill="none"
-      className="w-24 h-16"
+      className="h-16 w-auto"
       aria-label="StayNest logo"
       role="img"
     >
