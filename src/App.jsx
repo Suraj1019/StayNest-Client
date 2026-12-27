@@ -2,7 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import LoginPage from "./Pages/Login";
 import Layout from "./Layout";
 import RegisterPage from "./Pages/Register";
-import { createContext, useEffect, useState } from "react";
+import { createContext, useState } from "react";
 import PlacesFormPage from "./Pages/PlacesForm";
 import PlacesPage from "./Pages/Places";
 import Bookings from "./Pages/Bookings";
@@ -13,12 +13,9 @@ import { ToastContainer } from "react-toastify";
 export const UserContext = createContext();
 
 function App() {
-  const [user, setUser] = useState({});
-
-  useEffect(() => {
-    const data = localStorage.getItem("userData");
-    setUser(JSON.parse(data));
-  }, []);
+  const [user, setUser] = useState(() =>
+    JSON.parse(localStorage.getItem("userData")),
+  );
 
   return (
     <UserContext.Provider value={{ user, setUser }}>

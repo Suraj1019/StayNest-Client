@@ -1,11 +1,6 @@
 import React from "react";
 import CrossIcon from "../Assets/CrossIcon";
 
-/*
-  Type scale used below (mobile → sm → lg):
-    title  text-lg  → text-xl   → text-2xl
-    body   text-sm  → text-base
-*/
 const DescriptionPopup = ({ text, setShowPopup }) => {
   return (
     <div

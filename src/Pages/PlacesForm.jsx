@@ -84,15 +84,6 @@ const PERKS = [
   { name: "Private Entrance", label: "Private Entrance", Icon: EntranceIcon },
 ];
 
-/*
-  Type scale used below (mobile → sm → lg):
-    section headings  text-lg  → text-xl  → text-2xl
-    helper text       text-xs  → text-sm
-    sub-labels        text-sm  → text-base
-    error messages    text-xs  → text-sm
-    perk labels       text-sm  → text-base
-    upload tile       text-base → text-xl → text-2xl
-*/
 const headingClass = "text-lg sm:text-xl lg:text-2xl mt-4 font-semibold";
 const helperClass = "text-gray-500 text-xs sm:text-sm";
 const subLabelClass = "mt-2 -mb-1 text-sm sm:text-base font-semibold";
@@ -302,7 +293,7 @@ const PlacesFormPage = () => {
               />
               <button
                 type="button"
-                className="rounded-2xl font-semibold shrink-0 whitespace-nowrap w-auto px-3 text-sm sm:text-base sm:w-[20%]"
+                className="rounded-2xl font-semibold shrink-0 whitespace-nowrap w-auto px-3 text-sm sm:text-base sm:w-[20%] border border-gray-300 bg-gray-100"
                 onClick={addImageByLink}
               >
                 Add photo

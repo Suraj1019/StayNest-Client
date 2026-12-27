@@ -12,11 +12,6 @@ const PhotoGallery = ({ place, setShowAllPhotos, showLoader }) => {
     setShowImg(true);
   };
 
-  /*
-    Type scale used below (mobile → sm → lg):
-      gallery title  text-xl → text-2xl → text-3xl
-    Grid: 2 columns on mobile, 3 from md; tiles get taller as the screen grows.
-  */
   return (
     <div className="bg-white w-full flex flex-col items-center pt-4 sm:pt-6">
       <div className="flex justify-between items-start gap-3 w-full py-3 sm:py-4 px-4 sm:px-0">

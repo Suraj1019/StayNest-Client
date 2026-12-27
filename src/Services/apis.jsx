@@ -36,7 +36,7 @@ export const getPlacesByUserId = (userId) => {
 
 export const getPlaces = (q = "", page = 1, limit = 8) => {
   return axiosInstance.get("/places", {
-    params: { ...(q && { q }), page, limit },
+    params: { q, page, limit },
   });
 };
 
